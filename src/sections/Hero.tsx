@@ -65,7 +65,7 @@ export const Hero = () => {
         {[...Array(30)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1.5 h-1.5 rounded-full opacity-60"
+            className="absolute w-1.5 h-1.5 rounded-full opacity-60 "
             style={{
               backgroundColor: "#5b5fdd",
               left: `${Math.random() * 100}%`,
@@ -80,13 +80,13 @@ export const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-5 pt-32 pb-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-13 items-center">
           {/* Left Column - Text Content */}
-          <div className="space-y-8">
+          <div className="space-y-8 justify-self-center lg:justify-self-start">
             {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-6xl font-bold leading-tight animate-fade-in animation-delay-100">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight animate-fade-in animation-delay-100">
                 Building{" "}
                 <TypeAnimation
                   className="text-primary"

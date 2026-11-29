@@ -81,7 +81,7 @@ export type ContactFormField = {
 export const PERSONAL_INFO: PersonalInfo = {
   name: "Natnael Shumet",
   tagline: "Full Stack Web Developer",
-  typedText: ["robust", "performant", "scalable", "secure"],
+  typedText: ["robust", "smart", "scalable", "secure"],
   shortBio:
     "— A self-driven Full Stack Developer Specializing in React, Next.js, Typescript and Node.js. I make Performant, Scalable, and Robust web applications and APIs.",
   fullBio: [
