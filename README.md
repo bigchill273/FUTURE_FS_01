@@ -227,4 +227,4 @@ Natnael Shumet
 
 ## License
 
-This project does not currently declare a license file, so usage rights should be confirmed before reuse or redistribution.
+This project is currently licensed under an **ISC**, so usage rights should be enforced by the said license for anycase of reuse or redistribution.
