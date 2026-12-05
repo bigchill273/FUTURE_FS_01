@@ -38,20 +38,23 @@ This project is designed to function as a professional portfolio website for a f
 .
 ├── public/                  # Static assets such as images and public files
 ├── server/                 # Express API and MongoDB configuration
-│   ├── data/               # Seed blog post data
 │   ├── models/             # Mongoose models
+│   ├── routes/             # Blog post routes
 │   ├── services/           # Data access logic
 │   ├── .env.example        # Example environment settings
 │   ├── index.js            # Server entry point
 │   └── package.json        # Backend dependencies and scripts
 ├── src/                    # React application source code
 │   ├── components/         # Reusable UI components
+│   ├── hooks/              # Custom hooks
 │   ├── lib/                # Portfolio data and constants
 │   ├── pages/              # Route-level pages
 │   ├── sections/           # Page sections such as Hero, About, Projects
 │   ├── App.tsx             # Application routes
+│   ├── index.css             # base styling
 │   └── main.tsx            # Entry point
-├── .env                    # Local env variables (if present)
+├── .gitignore              # non-committed files - files that  gotignored 😂(got it) 
+├── .env.example            # Example env setting (for frontend) 
 ├── package.json            # Frontend dependencies and scripts
 ├── vite.config.ts         # Vite configuration
 ├── tsconfig*.json         # TypeScript configuration
@@ -70,7 +73,7 @@ This project is designed to function as a professional portfolio website for a f
 - Contact form validation and backend message handling
 - Lightweight API health checks and blog endpoints
 
-## Getting Started
+## Setup
 
 ### Prerequisites
 
@@ -94,7 +97,7 @@ npm --prefix server install
 
 ### 3) Configure environment variables
 
-Create a `server/.env` file using the example configuration:
+#### 3.1) Create a `server/.env` file using the example configuration:
 
 ```bash
 cp server/.env.example server/.env
@@ -103,13 +106,26 @@ cp server/.env.example server/.env
 Then update the values as needed:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/portfolio
+MONGODB_URI=<your MongoDB connection string>
 PORT=5000
-CLIENT_ORIGIN=http://localhost:5173
+CLIENT_ORIGIN=<your_frontend_webpage_origin || default(http://localhost:5173)>
 ```
 
-> The frontend dev server proxies `/api` requests to the local API server, so the backend should run on port `5000` unless you override it.
+> The frontend dev server proxies `/api` requests to the local API server and most commonly frontend servers run on 3000 or a variant, so the backend should run on port `5000` unless you override it.
 
+#### 3.2) Create a `.env` file using the example configuration:
+
+```bash
+cp .env.example .env
+```
+
+Then update the values based on your own keys:
+
+```env
+VITE_EMAILJS_SERVICE_ID=<your EmailJS service ID>
+VITE_EMAILJS_TEMPLATE_ID=<your EmailJS template ID>
+VITE_EMAILJS_PUBLIC_KEY=<your EmailJS public key>
+```
 ### 4) Run the application
 
 Start the API in one terminal:
@@ -199,12 +215,6 @@ The backend exposes a small API for the portfolio's blog and contact functionali
 
 - `POST /api/contact` — Stores a validated contact message
 - `GET /api/health` — Checks API health status
-
-### Notes
-
-- The API seeds the blog collection automatically when it is empty by loading sample Markdown posts from `server/data/mock-blog-posts.mjs`.
-- Only published posts whose publication date has passed are available through the public API.
-- Contact submissions are stored in MongoDB before the EmailJS notification workflow is triggered.
 
 ## Author
 

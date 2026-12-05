@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { FiArrowLeft } from "react-icons/fi";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { getBlogPosts } from "@/lib/blogApi";
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 export function BlogPage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);

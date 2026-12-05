@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 const apiBaseUrl = import.meta.env.VITE_API_URL ?? "";
 

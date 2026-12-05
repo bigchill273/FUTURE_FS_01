@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { ArticleTemplate } from "@/components/ArticleTemplate";
 import { getBlogPost } from "@/lib/blogApi";
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 export function BlogPostPage() {
   const { slug = "" } = useParams();

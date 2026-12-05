@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { FiArrowUpRight } from "react-icons/fi";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { getRecentBlogPosts } from "@/lib/blogApi";
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 const cardLayouts = [
   "md:col-span-3 md:row-span-2",

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import ReactMarkdown from "react-markdown";
 import { FiArrowLeft, FiClock } from "react-icons/fi";
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 type ArticleTemplateProps = {
   post: BlogPost;
@@ -62,7 +62,7 @@ export function ArticleTemplate({ post }: ArticleTemplateProps) {
           <img
             src={post.coverImage}
             alt=""
-            className="w-full max-h-[32rem] object-cover rounded-3xl mb-12 bg-surface"
+            className="w-full max-h-128 object-cover rounded-3xl mb-12 bg-surface"
             onError={(event) => {
               event.currentTarget.remove();
             }}

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { FiArrowUpRight, FiClock } from "react-icons/fi";
-import type { BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/lib/constants";
 
 type BlogPostCardProps = {
   post: BlogPost;
@@ -21,7 +21,7 @@ export function BlogPostCard({ post, className = "" }: BlogPostCardProps) {
       to={`/blog/${post.slug}`}
       className={`group glass rounded-2xl overflow-hidden flex flex-col min-h-72 transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 ${className}`}
     >
-      <div className="relative min-h-40 flex-1 overflow-hidden bg-gradient-to-br from-primary/30 via-surface to-highlight/20">
+      <div className="relative min-h-40 flex-1 overflow-hidden bg-linear-to-br from-primary/30 via-surface to-highlight/20">
         {post.coverImage && (
           <img
             src={post.coverImage}
@@ -33,7 +33,7 @@ export function BlogPostCard({ post, className = "" }: BlogPostCardProps) {
             }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/10 to-transparent" />
         <span className="absolute left-5 bottom-4 rounded-full bg-background/70 backdrop-blur px-3 py-1 text-xs font-medium text-secondary-foreground">
           {post.category}
         </span>
